@@ -1,0 +1,6 @@
+{
+  "name": "BuildPromptAI",
+  "description": "Your idea. Our build. Your website. Submit your prompt, track live owner-built progress, chat directly with the builder, and launch your custom website.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
