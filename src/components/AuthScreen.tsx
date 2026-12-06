@@ -216,7 +216,10 @@ export function AuthScreen({
                 {mode === 'reset' && 'Choose a new password'}
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                {mode === 'login' && 'Use Google or your email, username, and password.'}
+                {mode === 'login' &&
+                  (bootstrap.googleOAuthConfigured
+                    ? 'Use Google or your email, username, and password.'
+                    : 'Sign in with your Gmail/email or username and password.')}
                 {mode === 'register' &&
                   `Start with ${bootstrap.pricing.starterCredits} free credits. Gmail addresses are welcome.`}
                 {mode === 'forgot' && 'Enter your account email to receive recovery instructions.'}
@@ -252,7 +255,7 @@ export function AuthScreen({
               </div>
             )}
 
-            {(mode === 'login' || mode === 'register') && (
+            {(mode === 'login' || mode === 'register') && bootstrap.googleOAuthConfigured && (
               <>
                 <button
                   type="button"
@@ -279,11 +282,6 @@ export function AuthScreen({
                   </svg>
                   <span>Continue with Google</span>
                 </button>
-                {!bootstrap.googleOAuthConfigured && (
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5 text-center">
-                    Google OAuth requires GOOGLE_CLIENT_ID &amp; GOOGLE_CLIENT_SECRET in Secrets; email registration works immediately.
-                  </p>
-                )}
 
                 <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
                   <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
